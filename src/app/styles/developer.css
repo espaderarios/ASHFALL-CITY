@@ -1,0 +1,57 @@
+/* Local-only developer account styling */
+.developer-profile-button {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgb(184 151 104 / 58%);
+  background: linear-gradient(90deg, rgb(184 151 104 / 12%), rgb(184 151 104 / 4%));
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+}
+
+.developer-profile-button:hover,
+.developer-profile-button:focus-visible {
+  border-color: var(--color-taupe);
+  background: rgb(184 151 104 / 17%);
+  outline: none;
+}
+
+.developer-profile-copy {
+  display: grid;
+  gap: 5px;
+}
+
+.developer-profile-copy strong {
+  color: var(--color-taupe);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.developer-profile-copy small,
+.developer-profile-tag,
+.developer-mode-indicator {
+  color: var(--text-secondary);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.developer-profile-tag {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border: 1px solid rgb(184 151 104 / 45%);
+  color: var(--color-taupe);
+}
+
+.developer-mode-indicator {
+  max-width: 190px;
+  color: var(--color-taupe);
+  text-align: right;
+  line-height: 1.35;
+}
+

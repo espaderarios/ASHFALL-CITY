@@ -1,0 +1,388 @@
+.title-screen {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgb(123 145 154 / 18%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(146 146 143 / 10%), transparent 38%),
+    linear-gradient(180deg, rgb(32 37 35 / 62%) 0%, rgb(43 48 47 / 76%) 68%, rgb(32 37 35 / 90%) 100%),
+    url("/assets/images/ashfall-bg.jpg") center / cover no-repeat;
+}
+
+.title-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(32 37 35 / 16%) 0%, transparent 42%, rgb(32 37 35 / 82%) 100%),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgb(192 194 202 / 2%) 80px);
+  content: "";
+}
+
+.title-skyline {
+  position: absolute;
+  right: -5%;
+  bottom: 0;
+  left: -5%;
+  display: flex;
+  height: 52%;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.title-skyline span {
+  position: relative;
+  width: clamp(58px, 10vw, 150px);
+  height: 48%;
+  flex: 0 1 12%;
+  border: 1px solid rgb(99 107 108 / 24%);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgb(146 146 143 / 14%) 23px 26px),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgb(123 145 154 / 18%) 23px 26px),
+    linear-gradient(180deg, var(--color-slate), var(--color-charcoal));
+}
+
+.title-skyline span:nth-child(2n) {
+  height: 66%;
+}
+
+.title-skyline span:nth-child(3n) {
+  height: 82%;
+}
+
+.title-skyline span:nth-child(4n) {
+  height: 56%;
+}
+
+.title-road {
+  position: absolute;
+  z-index: -1;
+  bottom: -34%;
+  left: 28%;
+  width: 44%;
+  height: 68%;
+  transform: perspective(650px) rotateX(59deg);
+  transform-origin: center top;
+  background:
+    linear-gradient(90deg, transparent 0 15%, rgb(123 145 154 / 40%) 15.2% 15.5%, transparent 15.7% 84.3%, rgb(123 145 154 / 40%) 84.5% 84.8%, transparent 85%),
+    repeating-linear-gradient(180deg, transparent 0 64px, rgb(146 146 143 / 48%) 65px 92px, transparent 93px 148px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.title-layout {
+  position: relative;
+  display: grid;
+  width: min(1120px, calc(100% - 64px));
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+  align-items: center;
+  gap: clamp(44px, 9vw, 128px);
+  margin: 0 auto;
+  padding: 72px 0;
+}
+
+.title-kicker,
+.menu-eyebrow,
+.title-footer {
+  color: var(--color-taupe);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.title-copy h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 24px 0 22px;
+  color: var(--text-main);
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: clamp(64px, 10vw, 124px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 0.82;
+}
+
+.title-copy h1 span {
+  margin-top: 12px;
+  color: var(--color-taupe);
+  font-size: 0.52em;
+  letter-spacing: 0.32em;
+}
+
+.title-copy > p {
+  color: var(--text-secondary);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.title-copy > p span {
+  padding: 0 8px;
+  color: var(--color-taupe);
+}
+
+.title-menu {
+  padding: 30px;
+  border: 1px solid rgb(192 194 202 / 17%);
+  background: rgb(32 37 35 / 88%);
+  box-shadow: 0 22px 70px rgb(32 37 35 / 35%);
+  backdrop-filter: blur(14px);
+}
+
+.title-menu h2 {
+  margin: 10px 0 0;
+  color: var(--text-main);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.menu-description {
+  margin: 12px 0 23px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.menu-actions {
+  display: grid;
+  gap: 9px;
+}
+
+.menu-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  border: 1px solid rgb(192 194 202 / 18%);
+  background: rgb(192 194 202 / 3%);
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.menu-button:hover:not(:disabled),
+.menu-button:focus-visible {
+  border-color: var(--color-blue-gray);
+  background: rgb(123 145 154 / 18%);
+  color: var(--text-main);
+  outline: none;
+}
+
+.menu-button--primary {
+  border-color: var(--color-blue-gray);
+  background: var(--color-blue-gray);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.menu-button--primary:hover:not(:disabled),
+.menu-button--primary:focus-visible {
+  border-color: var(--color-deep-sage);
+  background: var(--color-deep-sage);
+  color: var(--text-main);
+}
+
+.menu-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.menu-button:disabled {
+  color: var(--text-dim);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.menu-button > span {
+  color: var(--text-dim);
+  font-size: 8px;
+}
+
+.continue-note {
+  margin: -2px 0 7px;
+  color: var(--text-dim);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+
+.account-tab {
+  min-height: 36px;
+  border: 1px solid rgb(192 194 202 / 16%);
+  background: rgb(192 194 202 / 3%);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.account-tab:hover,
+.account-tab:focus-visible,
+.account-tab--active {
+  border-color: var(--color-blue-gray);
+  color: var(--color-blue-gray);
+  outline: none;
+}
+
+.account-tab:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.local-profile-list,
+.account-create-form {
+  display: grid;
+  gap: 9px;
+}
+
+.local-profile-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border: 1px solid rgb(192 194 202 / 18%);
+  background: rgb(192 194 202 / 3%);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+}
+
+.local-profile-button:hover,
+.local-profile-button:focus-visible {
+  border-color: var(--color-blue-gray);
+  background: rgb(123 145 154 / 12%);
+  outline: none;
+}
+
+.local-profile-button small {
+  color: var(--color-taupe);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.account-empty p,
+.account-note {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.account-field {
+  display: grid;
+  gap: 8px;
+  color: var(--color-taupe);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.account-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(192 194 202 / 22%);
+  border-radius: 0;
+  background: rgb(192 194 202 / 4%);
+  color: var(--text-main);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+
+.account-field input:focus-visible {
+  border-color: var(--color-blue-gray);
+  outline: 1px solid var(--color-blue-gray);
+}
+
+.account-field input::placeholder {
+  color: var(--text-dim);
+}
+
+.account-note {
+  margin: 2px 0 5px;
+}
+
+.account-error {
+  margin: 0 0 12px;
+  color: var(--color-danger);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.account-back {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.account-offline-link {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.account-google-button {
+  width: 100%;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.control-list {
+  display: grid;
+  gap: 13px;
+  margin: 22px 0;
+}
+
+.control-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.control-list dt,
+.control-list dd {
+  margin: 0;
+}
+
+.control-list dd {
+  color: var(--color-taupe);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.title-footer {
+  position: absolute;
+  right: 32px;
+  bottom: 22px;
+  left: 32px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-dim);
+  font-size: 8px;
+}
+

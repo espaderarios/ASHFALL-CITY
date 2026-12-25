@@ -1,0 +1,119 @@
+@media (max-width: 760px) {
+  .top-bar {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  .district-label {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .cash-caption {
+    font-size: 7px;
+  }
+
+  .top-bar-actions {
+    gap: 8px;
+  }
+
+  .sign-out-button {
+    padding: 8px;
+    font-size: 8px;
+  }
+
+  .status-panel {
+    top: 84px;
+    left: 14px;
+    width: 220px;
+    padding: 14px;
+  }
+
+  .objective-panel {
+    right: 14px;
+    bottom: 80px;
+    width: min(260px, calc(100% - 28px));
+  }
+
+  .bottom-bar {
+    min-height: 54px;
+    gap: 13px;
+    padding: 0 14px;
+  }
+
+  .camera-control-hint {
+    bottom: 66px;
+    left: 14px;
+    gap: 8px;
+  }
+
+  .control-hint {
+    gap: 3px;
+    font-size: 8px;
+  }
+
+  .control-hint kbd {
+    min-width: 19px;
+    height: 20px;
+  }
+
+  .control-hint span {
+    margin-left: 3px;
+  }
+
+  .bottom-note {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 460px) {
+  .district-label {
+    display: none;
+  }
+
+  .bottom-bar {
+    min-height: 48px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .camera-control-hint {
+    bottom: 58px;
+    left: 10px;
+    gap: 5px;
+    padding: 6px;
+    font-size: 7px;
+  }
+
+  .camera-control-hint kbd {
+    min-width: 16px;
+    height: 18px;
+    font-size: 8px;
+  }
+
+  .control-hint {
+    gap: 2px;
+    font-size: 7px;
+  }
+
+  .control-hint kbd {
+    min-width: 16px;
+    height: 18px;
+    padding: 0 2px;
+    font-size: 8px;
+  }
+
+  .control-hint span {
+    margin-left: 2px;
+  }
+
+  .objective-panel {
+    bottom: 70px;
+    left: 14px;
+  }
+
+  .bottom-note {
+    display: none;
+  }
+}
+

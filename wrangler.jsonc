@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "3r-city",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-16",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ashfall-city-auth",
+      "database_id": "82c2a6c2-ffef-41e4-8995-d3b18a35422e",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

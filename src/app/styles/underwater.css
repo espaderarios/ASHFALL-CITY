@@ -1,0 +1,84 @@
+/* Underwater HUD: subdued teal glass, with a clear critical-oxygen state. */
+.underwater-status {
+  position: absolute;
+  z-index: 8;
+  right: 34px;
+  bottom: 88px;
+  width: min(250px, calc(100vw - 36px));
+  padding: 13px 15px 11px;
+  border: 1px solid rgb(125 190 199 / 32%);
+  background: linear-gradient(145deg, rgb(6 35 44 / 88%), rgb(10 51 61 / 76%));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  color: #d9eef0;
+  pointer-events: none;
+}
+
+.underwater-status__heading,
+.underwater-status__depth {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.underwater-status__heading {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.underwater-status__heading strong {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.underwater-status__track {
+  height: 5px;
+  margin: 9px 0 8px;
+  overflow: hidden;
+  background: rgb(207 230 231 / 18%);
+}
+
+.underwater-status__track span {
+  display: block;
+  height: 100%;
+  background: #83c9ce;
+  transition: width 140ms linear;
+}
+
+.underwater-status__depth {
+  color: rgb(217 238 240 / 72%);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.underwater-status__depth strong {
+  margin-left: auto;
+  color: #e5f7f7;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+}
+
+.underwater-status--critical {
+  border-color: rgb(228 151 113 / 68%);
+  background: linear-gradient(145deg, rgb(58 28 25 / 93%), rgb(62 42 34 / 84%));
+}
+
+.underwater-status--critical .underwater-status__track span {
+  background: #e69a72;
+}
+
+.underwater-status--critical p {
+  margin: 9px 0 0;
+  color: #ffd2bd;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .underwater-status {
+    right: 12px;
+    bottom: 76px;
+  }
+}
+

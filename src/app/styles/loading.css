@@ -1,0 +1,296 @@
+.launch-screen {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgb(123 145 154 / 18%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(146 146 143 / 10%), transparent 38%),
+    linear-gradient(180deg, rgb(32 37 35 / 54%) 0%, rgb(43 48 47 / 70%) 68%, rgb(32 37 35 / 88%) 100%),
+    url("/assets/images/ashfall-bg.jpg") center / cover no-repeat;
+}
+
+.game-loading-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgb(123 145 154 / 18%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(146 146 143 / 10%), transparent 38%),
+    linear-gradient(180deg, rgb(32 37 35 / 62%) 0%, rgb(43 48 47 / 76%) 68%, rgb(32 37 35 / 90%) 100%),
+    url("/assets/images/ashfall-bg.jpg") center / cover no-repeat;
+}
+
+.game-loading-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(460px, calc(100% - 40px));
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  text-align: center;
+  animation: launch-reveal 500ms ease-out both;
+}
+
+.game-loading-card .launch-logo {
+  margin-bottom: 36px;
+  font-size: clamp(52px, 10vw, 82px);
+}
+
+.game-loading-error {
+  width: min(380px, 100%);
+  margin-top: 24px;
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.game-loading-error .menu-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.launch-grain {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      105deg,
+      transparent 0 42px,
+      rgb(146 146 143 / 3%) 43px,
+      transparent 44px 86px
+    );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.launch-loading,
+.launch-intro {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  animation: launch-reveal 850ms ease-out both;
+}
+
+.launch-loading {
+  display: flex;
+  width: min(460px, calc(100% - 40px));
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.launch-emblem {
+  display: grid;
+  width: auto;
+  height: 58px;
+  padding: 0.5rem;
+  margin-bottom: 27px;
+  place-items: center;
+  border: 1px solid rgb(146 146 143 / 72%);
+  color: var(--color-taupe);
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 34px rgb(146 146 143 / 9%);
+}
+
+.launch-logo {
+  display: flex;
+  flex-direction: column;
+  margin: 22px 0 42px;
+  color: var(--text-main);
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: clamp(58px, 11vw, 94px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 0.78;
+}
+
+.launch-logo span {
+  margin-top: 16px;
+  color: var(--color-taupe);
+  font-size: 0.42em;
+  letter-spacing: 0.48em;
+}
+
+.launch-progress {
+  width: min(340px, 100%);
+  height: 3px;
+  overflow: hidden;
+  background: rgb(192 194 202 / 15%);
+}
+
+.launch-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-sage);
+  box-shadow: 0 0 12px rgb(137 149 143 / 65%);
+  transition: width 80ms linear;
+}
+
+.launch-loading-caption {
+  display: flex;
+  width: min(340px, 100%);
+  justify-content: space-between;
+  margin-top: 11px;
+  color: var(--text-secondary);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.launch-intro {
+  width: min(620px, calc(100% - 40px));
+  padding: clamp(26px, 6vw, 54px);
+  border: 1px solid rgb(192 194 202 / 17%);
+  border-left: 2px solid var(--color-olive-gray);
+  background: linear-gradient(125deg, rgb(32 37 35 / 92%), rgb(43 48 47 / 86%));
+  box-shadow: 0 24px 80px rgb(32 37 35 / 36%);
+  backdrop-filter: blur(14px);
+}
+
+.launch-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(50px, 9vh, 82px);
+}
+
+.launch-wordmark strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+.launch-wordmark small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.launch-intro h1 {
+  max-width: 470px;
+  margin: 15px 0 23px;
+  color: var(--text-main);
+  font-family: "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: clamp(38px, 7vw, 62px);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.launch-intro p {
+  max-width: 480px;
+  margin: 0 0 13px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.launch-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.launch-intro-actions .menu-button {
+  min-width: 180px;
+}
+
+.launch-skip {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.launch-skip:hover,
+.launch-skip:focus-visible {
+  color: var(--color-blue-gray);
+  outline: none;
+}
+
+@keyframes launch-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-loading,
+  .launch-intro {
+    animation: none;
+  }
+
+  .launch-progress span {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .title-screen {
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  .title-layout {
+    width: min(520px, calc(100% - 36px));
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 54px 0 36px;
+  }
+
+  .title-copy h1 {
+    margin: 18px 0;
+    font-size: clamp(58px, 15vw, 88px);
+  }
+
+  .title-menu {
+    padding: 22px;
+  }
+
+  .title-footer {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: calc(100% - 36px);
+    margin: 0 auto 16px;
+  }
+
+  .title-road {
+    left: 10%;
+    width: 80%;
+  }
+}
+
+@media (max-width: 460px) {
+  .title-layout {
+    width: calc(100% - 28px);
+    gap: 24px;
+  }
+
+  .title-footer {
+    right: 14px;
+    left: 14px;
+    font-size: 7px;
+  }
+}
+
